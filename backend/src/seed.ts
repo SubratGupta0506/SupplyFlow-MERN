@@ -16,12 +16,14 @@ async function main() {
   await User.findOneAndUpdate(
     { email: "admin@supplyflow.com" },
     {
-      $setOnInsert: {
+      $set: {
         name: "System Administrator",
-        email: "admin@supplyflow.com",
         passwordHash: adminPassword,
         role: "ADMIN",
         isActive: true,
+      },
+      $setOnInsert: {
+        email: "admin@supplyflow.com",
       },
     },
     { upsert: true, new: true }
@@ -30,12 +32,14 @@ async function main() {
   await User.findOneAndUpdate(
     { email: "sales@supplyflow.com" },
     {
-      $setOnInsert: {
+      $set: {
         name: "Sales Executive",
-        email: "sales@supplyflow.com",
         passwordHash: salesPassword,
         role: "SALES_USER",
         isActive: true,
+      },
+      $setOnInsert: {
+        email: "sales@supplyflow.com",
       },
     },
     { upsert: true, new: true }
